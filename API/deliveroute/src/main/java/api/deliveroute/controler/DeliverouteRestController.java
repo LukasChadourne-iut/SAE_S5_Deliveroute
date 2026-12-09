@@ -1,7 +1,10 @@
 package api.deliveroute.controler;
 
+import api.deliveroute.model.Adresse;
 import api.deliveroute.model.Client;
 import api.deliveroute.service.ClientService;
+import api.deliveroute.request.ClientRequest;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,7 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/deliveroute")
-class DeliverouteRestController {
+public class DeliverouteRestController {
     private final ClientService clientService;
 
     public DeliverouteRestController(ClientService service) {
@@ -18,35 +21,34 @@ class DeliverouteRestController {
     }
 
     @GetMapping("/client")
-    public ResponseEntity<List<Client>> getAllClient() throws IOException {
-        // TODO ajouter l'appel a mongo db
+    public ResponseEntity<List<Client>> getAllClient() {
+
         return ResponseEntity.ok(clientService.getClients());
     }
 
     @GetMapping("/client/{id}")
-    public ResponseEntity<Client> getAllClient(@PathVariable int id) throws IOException {
-        // TODO ajouter l'appel a mongo db
-        Client client = clientService.getClient(id);
-        return ResponseEntity.ok(client);
+    public ResponseEntity<Client> getClientById (@PathVariable String id) {
+        return clientService.getClient(id).map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping("/client")
-    public ResponseEntity<Void> addClient(@RequestBody int data) {
-        // TODO ajouter l'appel a mongo db avec validation des attributs
-        clientService.addClient(data);
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<Client> addClient(@RequestBody Client client) {
+        Client clientCree = clientService.addClient(client.getNom(), client.getPrenom(),client.getAdresse());
+        return ResponseEntity.status(HttpStatus.CREATED).body(clientCree);
     }
 
     @PatchMapping("/client/{id}")
-    public ResponseEntity<Void> updateClient(@PathVariable int id, @RequestBody int data) {
-        // TODO ajouter l'appel a mongo db avec validation des attributs
-        clientService.updateClient(id, data);
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<Client> updateClient(@PathVariable String id, @RequestBody ClientRequest client) {
+        try {
+            Client clientMisAJour = clientService.updateClient(id, client);
+            return ResponseEntity.ok(clientMisAJour);
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @DeleteMapping("/client/{id}")
-    public ResponseEntity<Void> deleteClient(@PathVariable int id) {
-        // TODO ajouter l'appel a mongo db
+    public ResponseEntity<Void> deleteClient(@PathVariable String id) {
         clientService.deleteClient(id);
         return ResponseEntity.noContent().build();
     }

@@ -2,40 +2,57 @@ package api.deliveroute.service;
 
 import api.deliveroute.model.Adresse;
 import api.deliveroute.model.Client;
+import api.deliveroute.repository.ClientRepository;
+import api.deliveroute.request.ClientRequest;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ClientService {
-    private List<Client> clients;
+    private final ClientRepository clientRepository;
 
-    public ClientService() throws IOException {
-        clients = new ArrayList<>();
-        clients.add(new Client(0,"Chadourne","Lukas", new Adresse("rue","rodez","12000",12.001,12.002)));
-        clients.add(new Client(1,"Auge","Romain", new Adresse("rue","rodez","12000",12.001,12.002)));
-        clients.add(new Client(2,"Sauvaire","Leo", new Adresse("rue","rodez","12000",12.001,12.002)));
+    // Spring injecte automatiquement le repository ici
+    public ClientService(ClientRepository clientRepository) {
+        this.clientRepository = clientRepository;
     }
 
+    // Récupérer tous les clients de MongoDB
     public List<Client> getClients() {
-        return clients;
+        return clientRepository.findAll();
     }
 
-    public Client getClient(int id) {
-        return clients.get(id);
+    // Récupérer un client par son ID unique
+    public Optional<Client> getClient(String id) {
+        return clientRepository.findById(id);
     }
 
-    public void addClient(int data) {
-        clients.add(new Client(3,"Capelle","Nathan", new Adresse("rue","rodez","12000",12.001,12.002)));
+    // Ajouter un client
+    public Client addClient(String nom, String prenom, Adresse adresse) {
+
+        // 1. On crée un nouvel objet Client avec les données reçues
+        Client nouveauClient = new Client(nom, prenom, adresse);
+        
+        // 2. On demande à Spring Data de le sauvegarder directement dans MongoDB
+        return clientRepository.save(nouveauClient);
+}
+
+
+    // Mettre à jour un client existant
+    public Client updateClient(String id, ClientRequest clientRequest) {
+        return clientRepository.findById(id).map(client -> {
+            client.setNom(clientRequest.nom());
+            client.setPrenom(clientRequest.prenom());
+            client.setAdresse(clientRequest.adresse());
+            return clientRepository.save(client);
+        }).orElseThrow(() -> new RuntimeException("Client non trouvé avec l'id : " + id));
     }
 
-    public void updateClient(int id, int data) {
-        clients.get(id).setAdresse(new Adresse("rue","albi","81000",12.001,12.002));
-    }
-
-    public void deleteClient(int id) {
-        clients.remove(id);
+    // Supprimer un client de la base de données
+    public void deleteClient(String id) {
+        clientRepository.deleteById(id);
     }
 }

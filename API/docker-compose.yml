@@ -19,18 +19,25 @@ services:
       - mongodb_data:/data/db 
       - ./InitDB:/docker-entrypoint-initdb.d:ro
       
+    # ---- APPORT 1 : Configuration du test de santé de MongoDB ----
+    healthcheck:
+      test: mongosh --username adminDeliveroute --password r00t --authenticationDatabase admin --eval "db.runCommand({ping:1})" --quiet
+      interval: 3s    # Vérifie toutes les 3 secondes
+      timeout: 3s     # Attend maximum 3 secondes pour une réponse
+      retries: 10     # Essaie 10 fois maximum avant de considérer le service en échec
   java-server:
     build:
-      context: ./
+      context: ./deliveroute
       dockerfile: Dockerfile
     container_name: APIDeliveroute
     restart: always
     ports:
       - "80:8080"
     depends_on:
-      - mongodb
+      mongodb:
+        condition: service_healthy
     environment:
-      SPRING_MONGODB_URI: mongodb://admin:r00t@mongodb:27017/DbDeliveroute?authSource=adminDeliveroute
+      SPRING_MONGODB_URI: mongodb://adminDeliveroute:r00t@mongodb:27017/DbDeliveroute?authSource=admin
 
 volumes:
   mongodb_data:

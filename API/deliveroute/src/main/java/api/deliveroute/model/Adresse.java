@@ -1,5 +1,7 @@
 package api.deliveroute.model;
 
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 public class Adresse {
     private String rue;
     private String ville;
@@ -7,6 +9,7 @@ public class Adresse {
     private double latitude;
     private double longitude;
 
+    public Adresse(){};
     public Adresse(
             String rue,
             String ville,
@@ -24,20 +27,39 @@ public class Adresse {
     public String getRue() {
         return rue;
     }
+    public void setRue(String newRue) {
+        this.rue = newRue;
+    }
 
     public String getVille() {
         return ville;
+    }
+    public void setVille(String newVille) {
+        this.ville = newVille;
     }
 
     public String getCodePostal() {
         return codePostal;
     }
 
+    public void setCodePostal(String newCodePostal) {
+        this.codePostal = newCodePostal;
+    }
+
     public double getLatitude() {
         return latitude;
+    }
+
+    public void getLatitude(double newLatitude) {
+        this.latitude = newLatitude;
     }
 
     public double getLongitude() {
         return longitude;
     }
+
+    public void getLongitude(double newLongitude) {
+        this.longitude = newLongitude;
+    }
+
 }

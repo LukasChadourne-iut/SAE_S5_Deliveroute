@@ -1,35 +1,106 @@
+
+db.getSiblingDB('admin').auth("adminDeliveroute", "r00t");
+
+//Utilisation de la bonne db
+db = db.getSiblingDB('DbDeliveroute');
+//Création des collections : 
+db.createCollection("tournee")
+db.createCollection("client")
+db.createCollection("commande")
+db.createCollection("modelePiece")
+db.createCollection("comptes")
+
+db.createRole( 
+    { 
+        role: "roleOperateur", 
+        privileges: [ 
+            { 
+                resource: { db: "DbDeliveroute", collection: "commande" }, 
+                actions: ["find", "insert", "update", "remove"] 
+},
+{
+    resource: { db: "DbDeliveroute", collection: "modelpiece" }, 
+                actions: ["find", "insert", "update", "remove"] 
+},
+{
+    resource: { db: "DbDeliveroute", collection: "client" }, 
+                actions: ["find", "insert", "update", "remove"] 
+}
+ 
+        ], 
+        roles: [] 
+    } 
+) 
+
+db.createRole( 
+    { 
+        role: "roleLivreur", 
+        privileges: [ 
+            { 
+                resource: { db: "DbDeliveroute", collection: "tournee" }, 
+                actions: ["find", "insert", "update", "remove"] 
+            },
+{ 
+                resource: { db: "DbDeliveroute", collection: "commande" }, 
+                actions: ["find", "insert", "update", "remove"] 
+}
+        ], 
+        roles: [] 
+    } 
+) 
+
+db.createUser(
+	{
+		user: "operateurDeliveroute", 
+pwd: "0p3r4t3ur", 
+roles: [ 
+{ role: "roleOperateur", db: "DbDeliveroute" } 
+] 
+	}
+)
+
+db.createUser(
+	{
+		user: "livreurDeliveroute", 
+pwd: "l1vR3ur", 
+roles: [ 
+{ role: "roleLivreur", db: "DbDeliveroute" } 
+] 
+	}
+)
+
 //Insertion données dans collection client : 
-db.client.InsertOne({
+db.client.insertOne({
     "prenom" : "John",
     "nom" : "Doe",
     "adresse" : {
         "rue" : "8 rue Allee de kerlann",
         "ville" : "Paris",
-        "codePostal" : 56000,
+        "codePostal" : "56000",
         "latitude" : 47.66411,
         "longitude" : -2.783939
     }
 })
 
-db.client.InsertOne({
+db.client.insertOne({
     "prenom" : "Jane",
     "nom" : "Doe",
     "adresse" : {
         "rue" : "32 Rue de Bahinos",
         "ville" : "Anglet",
-        "codePostal" : 64600,
+        "codePostal" : "64600",
         "latitude" : 43.49484,
         "longitude" : -1.51788
     }
 })
 
-db.client.InsertOne({
+db.client.insertOne({
     "prenom" : "Riley",
     "nom" : "Doe",
     "adresse" : {
         "rue" : "31 Bis Boulevard Voltaire",
         "ville" : "Marseille",
-        "codePostal" : 13001,
+        "codePostal" : "13001",
         "latitude" : 43.302462,
         "longitude" : 5.383657
     }
@@ -38,7 +109,7 @@ db.client.InsertOne({
 
 //Insertion dans la collection modelePiece 
 
-db.modelePiece.InsertOne({
+db.modelePiece.insertOne({
    "reference" : "MPI001",
    "designation" : "Pièce#1",
    "poids (en kg)" : 8
@@ -46,20 +117,20 @@ db.modelePiece.InsertOne({
 
 
 
-db.modelePiece.InsertOne({
+db.modelePiece.insertOne({
    "reference" : "MPI002",
    "designation" : "Pièce#2",
    "poids (en kg)" : 15
 })
 
-db.modelePiece.InsertOne({
+db.modelePiece.insertOne({
    "reference" : "MPI003",
    "designation" : "Pièce#3",
    "poids (en kg)" : 3
 })
  
 //Insertion dans la collection commande: 
-db.commande.InsertOne({
+db.commande.insertOne({
   "dateLivraison" :  " ",
    "status":"En attente de fabrication de toutes les pièces",
    "pieces":[
@@ -79,7 +150,7 @@ db.commande.InsertOne({
 
 
 
-db.commande.InsertOne({
+db.commande.insertOne({
    "dateLivraison" : new Date("2026-12-14"),  
    "status":"Livrer colis",
    "pieces":[
@@ -97,7 +168,7 @@ db.commande.InsertOne({
 })
 
 
-db.commande.InsertOne({
+db.commande.insertOne({
    "dateLivraison" :  " ",
    "status":"En attente de fabrication de toute les pièces",
    "pieces":[
@@ -116,19 +187,19 @@ db.commande.InsertOne({
    "poidsTotal": 26
 })
 
-db.comptes.InsertOne({
+db.comptes.insertOne({
     "login": "adminDeliveroute",
     "pwd": "r00t",
     "role": "admin"
 })
 
-db.comptes.InsertOne({
+db.comptes.insertOne({
     "login": "operateurDeliveroute",
     "pwd": "0p3r4t3ur",
     "role": "operateur"
 })
 
-db.comptes.InsertOne({
+db.comptes.insertOne({
     "login": "livreurDeliveroute",
     "pwd": "l1vR3ur",
     "role": "livreur"
