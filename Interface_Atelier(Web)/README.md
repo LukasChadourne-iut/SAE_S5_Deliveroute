@@ -1,12 +1,13 @@
-# Projet web : interface « Atelier »
+# Interface Atelier (web)
 
-Ce dossier accueillera l’interface « Atelier » de T.G.V, utilisée sur les PC de l’atelier :
+## Démarrer l'application
 
-- gestion des clients (ajout, modification, suppression) ;
-- gestion des commandes (pièce, client, poids, date prévue) ;
-- modification de l’état des pièces (à faire, en cours de fabrication, fabriquée, livrée) ;
-- suivi des colis livrés (bons de livraison) ;
-- consultation des boucles de livraison (trajet et kilomètres parcourus).
+1. Ouvrir un terminal dans le dossier `Interface_Atelier(Web)`.
+2. Lancer un serveur local :
 
-La maquette de référence se trouve dans `../Maquettes` (vue « Atelier »).
-L’application Android du chauffeur se trouve dans `../android`.
+   ```bash
+   py -m http.server 5173
+   ```
+
+3. Ouvrir http://localhost:5173 dans le navigateur.
+4. Se connecter avec l'identifiant `operateur` et le mot de passe `atelier`.
