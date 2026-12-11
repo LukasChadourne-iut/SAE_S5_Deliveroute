@@ -20,7 +20,15 @@
     <string name="nav_plus">Plus</string>
 
     <!-- Tournée -->
+    <string name="bonjour">Bonjour %1$s</string>
     <string name="tournee_en_cours">Tournée en cours</string>
+    <string name="tournee_prevue">Tournée prévue</string>
+    <string name="tournee_terminee">Tournée terminée</string>
+    <string name="progression">Colis traités : %1$d sur %2$d</string>
+    <string name="heure_prevue">Prévu vers %1$s</string>
+    <string name="livree_a">Livrée · %1$s</string>
+    <string name="non_livre_motif">Non livré · %1$s</string>
+    <string name="recapitulatif_envoye">Récapitulatif de la tournée envoyé à l’atelier.</string>
     <string name="onglet_itineraire">Itinéraire</string>
     <string name="onglet_chargement">Chargement</string>
     <string name="chargement_titre">Ordre de chargement</string>
@@ -79,6 +87,25 @@
     <string name="duree">Durée</string>
     <string name="temps_calcul">Calcul</string>
     <string name="btn_valider_boucle">Valider la boucle</string>
+    <string name="btn_voir_trajet">Voir le trajet</string>
+    <string name="distance_estimee">Distance estimée : %1$s</string>
+    <string name="taille_probleme">%1$d colis à livrer à %2$d clients</string>
+    <string name="temps_estime">Temps estimé : %1$s</string>
+    <string name="difficulte_tres_faible">Très faible</string>
+    <string name="difficulte_faible">Faible</string>
+    <string name="difficulte_moyenne">Moyenne</string>
+    <string name="gain_estime">Gain estimé : %1$s par rapport à la boucle selon le poids</string>
+    <string name="gain_nul">Même distance que la boucle proposée selon le poids</string>
+    <string name="lancer_calcul_avant">Lancez d’abord le calcul sur le serveur.</string>
+
+    <!-- Aperçu du trajet avant validation (cahier des charges 2.2.1) -->
+    <string name="apercu_sur_titre">Choix du trajet</string>
+    <string name="apercu_titre">Trajet proposé</string>
+    <string name="arrets">Arrêts</string>
+    <string name="apercu_aide_itineraire">Ordre de passage chez les clients, puis retour à l’atelier. Les points sont numérotés sur la carte.</string>
+    <string name="btn_modifier_trajet">Modifier</string>
+    <string name="btn_valider_trajet">Valider ce trajet</string>
+    <string name="boucle_validee">Boucle validée : les points de livraison sont affichés sur la carte.</string>
 
     <!-- Colis et pièces -->
     <string name="colis_sur_titre">Chargement du jour</string>
@@ -95,6 +122,8 @@
     <string name="date_prevue">Date prévue</string>
     <string name="adresse">Adresse</string>
     <string name="contact">Contact</string>
+    <string name="poids_total">Poids total · %1$s · %2$s</string>
+    <string name="position_chargement">Position de chargement %1$d</string>
 
     <!-- Bons de livraison -->
     <string name="bons_sur_titre">Bons de livraison</string>
@@ -114,6 +143,11 @@
     <string name="statut_non_livre">Non livré</string>
     <string name="statut_envoi_attente">Envoi en attente</string>
     <string name="statut_envoye">Envoyé</string>
+    <string name="resume_bons">Signés : %1$d · à livrer : %2$d</string>
+    <string name="bon_deja_signe">Ce bon est déjà signé et envoyé.</string>
+    <string name="bon_non_livre">Colis non livré : aucun bon de livraison.</string>
+    <string name="tournee_pas_demarree">Démarrez la tournée pour faire signer les bons.</string>
+    <string name="signature_obligatoire">La signature du client est obligatoire.</string>
 
     <!-- Colis non livré (annexe 2.3, remarque 2) -->
     <string name="btn_non_livre">Colis non livré</string>
@@ -138,19 +172,13 @@
     <string name="btn_ok">OK</string>
     <string name="btn_reessayer_envoi">Réessayer maintenant</string>
 
-    <!-- Plus -->
-    <string name="preferences">PRÉFÉRENCES</string>
-    <string name="assistance">ASSISTANCE</string>
-    <string name="opt_carte_titre">Carte</string>
-    <string name="opt_carte_desc">OpenStreetMap</string>
-    <string name="opt_historique_titre">Historique</string>
-    <string name="opt_historique_desc">Tournées terminées</string>
+    <!-- Plus : profil, synchronisation (annexe 2.3 remarque 3), déconnexion -->
+    <string name="donnees">DONNÉES</string>
     <string name="opt_synchro_titre">Synchronisation</string>
     <string name="opt_synchro_desc">Données à jour</string>
-    <string name="opt_guide_titre">Guide du chauffeur</string>
-    <string name="opt_guide_desc">Consignes de livraison</string>
-    <string name="opt_contact_titre">Contacter l’atelier</string>
-    <string name="opt_contact_desc">03 88 24 17 60</string>
+    <string name="synchro_en_attente">%1$d bon(s) en attente d’envoi · toucher pour renvoyer</string>
+    <string name="synchro_terminee">%1$d bon(s) envoyé(s) à l’atelier.</string>
+    <string name="rien_a_synchroniser">Toutes les données sont déjà envoyées.</string>
     <string name="version">T.G.V Livraison · version 1.0.0</string>
     <string name="opt_deconnexion">Se déconnecter</string>
 

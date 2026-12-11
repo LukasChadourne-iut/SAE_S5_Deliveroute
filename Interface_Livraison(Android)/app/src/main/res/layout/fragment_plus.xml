@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Écran « Plus » : profil chauffeur, préférences, assistance, déconnexion.
+<!-- Écran « Plus » : uniquement ce que demande le cahier des charges.
+     - Profil du chauffeur connecté (authentification du livreur, annexe 2.3 précision 1) ;
+     - Synchronisation des opérations faites hors connexion (annexe 2.3 remarque 3) :
+       point synchro_ok si tout est envoyé, orange_texte s’il reste des bons en attente ;
+       un appui renvoie les opérations en attente ;
+     - Déconnexion.
      Chaque option (maquette .mobile-settings button) : icône sur fond arrondi, titre en gras,
-     sous-titre gris, chevron ; séparateurs entre les lignes d’une même carte.
-     Synchronisation : point synchro_ok à la place du chevron (orange_texte s’il reste
-     des opérations en attente, cf. view_bandeau_hors_ligne). -->
+     sous-titre gris. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -21,9 +24,7 @@
             android:id="@+id/carteProfil"
             style="@style/Carte"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:clickable="true"
-            android:focusable="true">
+            android:layout_height="wrap_content">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -61,17 +62,15 @@
                         style="@style/Texte.Secondaire"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        tools:text="Chauffeur · Camion TGV-01" />
+                        tools:text="Camion AB-123-CD · 8 colis max" />
                 </LinearLayout>
-
-                <ImageView style="@style/OptionChevron" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- ===== Préférences ===== -->
+        <!-- ===== Données ===== -->
         <TextView
             style="@style/Texte.Section"
-            android:text="@string/preferences" />
+            android:text="@string/donnees" />
 
         <com.google.android.material.card.MaterialCardView
             style="@style/Carte"
@@ -79,172 +78,37 @@
             android:layout_height="wrap_content">
 
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:id="@+id/optSynchro"
+                style="@style/LigneOption">
 
-                <LinearLayout
-                    android:id="@+id/optCarte"
-                    style="@style/LigneOption">
+                <ImageView
+                    style="@style/OptionIcone"
+                    android:src="@drawable/ic_envoi" />
 
-                    <ImageView
-                        style="@style/OptionIcone"
-                        android:src="@drawable/ic_carte" />
+                <LinearLayout style="@style/OptionTextes">
 
-                    <LinearLayout style="@style/OptionTextes">
+                    <TextView
+                        style="@style/Texte.Gras"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/opt_synchro_titre" />
 
-                        <TextView
-                            style="@style/Texte.Gras"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/opt_carte_titre" />
-
-                        <TextView
-                            style="@style/Texte.Secondaire"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/opt_carte_desc" />
-                    </LinearLayout>
-
-                    <ImageView style="@style/OptionChevron" />
+                    <TextView
+                        android:id="@+id/tvSynchroDesc"
+                        style="@style/Texte.Secondaire"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/opt_synchro_desc" />
                 </LinearLayout>
 
-                <View style="@style/Separateur" />
-
-                <LinearLayout
-                    android:id="@+id/optHistorique"
-                    style="@style/LigneOption">
-
-                    <ImageView
-                        style="@style/OptionIcone"
-                        android:src="@drawable/ic_horloge" />
-
-                    <LinearLayout style="@style/OptionTextes">
-
-                        <TextView
-                            style="@style/Texte.Gras"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/opt_historique_titre" />
-
-                        <TextView
-                            android:id="@+id/tvHistoriqueDesc"
-                            style="@style/Texte.Secondaire"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/opt_historique_desc"
-                            tools:text="12 tournées terminées" />
-                    </LinearLayout>
-
-                    <ImageView style="@style/OptionChevron" />
-                </LinearLayout>
-
-                <View style="@style/Separateur" />
-
-                <LinearLayout
-                    android:id="@+id/optSynchro"
-                    style="@style/LigneOption">
-
-                    <ImageView
-                        style="@style/OptionIcone"
-                        android:src="@drawable/ic_parametres" />
-
-                    <LinearLayout style="@style/OptionTextes">
-
-                        <TextView
-                            style="@style/Texte.Gras"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/opt_synchro_titre" />
-
-                        <TextView
-                            android:id="@+id/tvSynchroDesc"
-                            style="@style/Texte.Secondaire"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/opt_synchro_desc" />
-                    </LinearLayout>
-
-                    <!-- Point d’état de la synchronisation (maquette .sync-dot) -->
-                    <View
-                        android:id="@+id/pointSynchro"
-                        android:layout_width="8dp"
-                        android:layout_height="8dp"
-                        android:layout_marginEnd="5dp"
-                        android:background="@drawable/bg_cercle"
-                        android:backgroundTint="@color/synchro_ok" />
-                </LinearLayout>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- ===== Assistance ===== -->
-        <TextView
-            style="@style/Texte.Section"
-            android:text="@string/assistance" />
-
-        <com.google.android.material.card.MaterialCardView
-            style="@style/Carte"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:id="@+id/optGuide"
-                    style="@style/LigneOption">
-
-                    <ImageView
-                        style="@style/OptionIcone"
-                        android:src="@drawable/ic_document" />
-
-                    <LinearLayout style="@style/OptionTextes">
-
-                        <TextView
-                            style="@style/Texte.Gras"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/opt_guide_titre" />
-
-                        <TextView
-                            style="@style/Texte.Secondaire"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/opt_guide_desc" />
-                    </LinearLayout>
-
-                    <ImageView style="@style/OptionChevron" />
-                </LinearLayout>
-
-                <View style="@style/Separateur" />
-
-                <LinearLayout
-                    android:id="@+id/optContact"
-                    style="@style/LigneOption">
-
-                    <ImageView
-                        style="@style/OptionIcone"
-                        android:src="@drawable/ic_telephone" />
-
-                    <LinearLayout style="@style/OptionTextes">
-
-                        <TextView
-                            style="@style/Texte.Gras"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/opt_contact_titre" />
-
-                        <TextView
-                            style="@style/Texte.Secondaire"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/opt_contact_desc" />
-                    </LinearLayout>
-
-                    <ImageView style="@style/OptionChevron" />
-                </LinearLayout>
+                <!-- Point d’état de la synchronisation (maquette .sync-dot) -->
+                <View
+                    android:id="@+id/pointSynchro"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginEnd="5dp"
+                    android:background="@drawable/bg_cercle"
+                    android:backgroundTint="@color/synchro_ok" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

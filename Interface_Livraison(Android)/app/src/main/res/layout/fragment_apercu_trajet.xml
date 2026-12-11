@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aperçu du trajet choisi, avant validation (cahier des charges 2.2.1, saisie de la boucle) :
+     résumé (algorithme, distance, durée), étapes de livraison sur la carte OpenStreetMap,
+     onglets Itinéraire (item_arret + item_retour_atelier) / Chargement (item_chargement).
+     « Modifier » revient au choix du trajet, « Valider ce trajet » enregistre la boucle. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="12dp">
+
+            <TextView
+                style="@style/Texte.SurTitre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/apercu_sur_titre" />
+
+            <TextView
+                style="@style/Texte.GrandTitre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/apercu_titre" />
+
+            <TextView
+                android:id="@+id/tvAlgoApercu"
+                style="@style/Badge"
+                android:layout_marginTop="6dp"
+                android:backgroundTint="@color/vert_statut_fond"
+                android:textColor="@color/vert_statut"
+                tools:text="Résolution approchée" />
+
+            <!-- Résumé du trajet -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Carte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="14dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvDistanceApercu"
+                            style="@style/Texte.Valeur"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            tools:text="126 km" />
+
+                        <TextView
+                            style="@style/Texte.Secondaire"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/distance" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvDureeApercu"
+                            style="@style/Texte.Valeur"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            tools:text="3 h 20" />
+
+                        <TextView
+                            style="@style/Texte.Secondaire"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/duree" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvArretsApercu"
+                            style="@style/Texte.Valeur"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            tools:text="6" />
+
+                        <TextView
+                            style="@style/Texte.Secondaire"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/arrets" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Étapes de livraison sur la carte -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Carte"
+                android:layout_width="match_parent"
+                android:layout_height="240dp"
+                android:layout_marginTop="12dp">
+
+                <org.osmdroid.views.MapView
+                    android:id="@+id/mapApercu"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/cd_carte" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Onglets Itinéraire / Chargement (mêmes styles que l’écran Tournée) -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_gravity="bottom"
+                    android:background="@color/onglet_ligne" />
+
+                <com.google.android.material.tabs.TabLayout
+                    android:id="@+id/tabOngletsApercu"
+                    style="@style/Onglets"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp">
+
+                    <com.google.android.material.tabs.TabItem
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/onglet_itineraire" />
+
+                    <com.google.android.material.tabs.TabItem
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/onglet_chargement" />
+                </com.google.android.material.tabs.TabLayout>
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvAideApercu"
+                style="@style/Texte.Secondaire"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                tools:text="@string/chargement_aide" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvApercu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="3"
+                tools:listitem="@layout/item_arret" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/fond"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnModifierTrajet"
+            style="@style/Bouton.Secondaire"
+            android:layout_width="0dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="@string/btn_modifier_trajet" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnValiderTrajet"
+            style="@style/Bouton.Principal"
+            android:layout_width="0dp"
+            android:layout_weight="1.3"
+            android:text="@string/btn_valider_trajet"
+            app:icon="@drawable/ic_coche" />
+    </LinearLayout>
+</LinearLayout>

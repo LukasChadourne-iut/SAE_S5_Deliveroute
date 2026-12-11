@@ -220,6 +220,7 @@
         <item name="android:layout_weight">1</item>
         <item name="android:textColor">@color/vert_fonce</item>
         <item name="strokeColor">@color/gris_bordure</item>
+        <item name="backgroundTint">@color/selecteur_fond_onglet</item>
     </style>
 
 </resources>
