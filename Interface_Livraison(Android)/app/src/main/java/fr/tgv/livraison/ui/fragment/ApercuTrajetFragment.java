@@ -39,10 +39,28 @@ public class ApercuTrajetFragment extends Fragment {
     private static Algo algoPropose = Algo.MANUELLE;
     private static double tempsCalculPropose;
 
+    private static final String ETAT_ONGLET = "onglet";
+
     private MapView carte;
+    /** Onglet affiché (0 = Itinéraire, 1 = Chargement), conservé lors d'une rotation. */
+    private int onglet;
 
     public ApercuTrajetFragment() {
         super(R.layout.fragment_apercu_trajet);
+    }
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (savedInstanceState != null) {
+            onglet = savedInstanceState.getInt(ETAT_ONGLET);
+        }
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(ETAT_ONGLET, onglet);
     }
 
     public static void proposer(List<Colis> boucle, Algo algo, double tempsCalcul) {
@@ -76,13 +94,15 @@ public class ApercuTrajetFragment extends Fragment {
         ChargementAdapter chargement = new ChargementAdapter(boucle);
         rv.setAdapter(itineraire);
         tvAide.setText(R.string.apercu_aide_itineraire);
-        ((TabLayout) view.findViewById(R.id.tabOngletsApercu)).addOnTabSelectedListener(
+        TabLayout onglets = view.findViewById(R.id.tabOngletsApercu);
+        onglets.addOnTabSelectedListener(
                 new TabLayout.OnTabSelectedListener() {
                     @Override
                     public void onTabSelected(TabLayout.Tab tab) {
-                        boolean onglet = tab.getPosition() == 1;
-                        rv.setAdapter(onglet ? chargement : itineraire);
-                        tvAide.setText(onglet ? R.string.chargement_aide : R.string.apercu_aide_itineraire);
+                        onglet = tab.getPosition();
+                        boolean ongletChargement = onglet == 1;
+                        rv.setAdapter(ongletChargement ? chargement : itineraire);
+                        tvAide.setText(ongletChargement ? R.string.chargement_aide : R.string.apercu_aide_itineraire);
                     }
 
                     @Override
@@ -93,6 +113,10 @@ public class ApercuTrajetFragment extends Fragment {
                     public void onTabReselected(TabLayout.Tab tab) {
                     }
                 });
+        TabLayout.Tab ongletInitial = onglets.getTabAt(onglet);
+        if (onglet != 0 && ongletInitial != null) {
+            ongletInitial.select();
+        }
 
         view.findViewById(R.id.btnModifierTrajet).setOnClickListener(v ->
                 requireActivity().getSupportFragmentManager().popBackStack());

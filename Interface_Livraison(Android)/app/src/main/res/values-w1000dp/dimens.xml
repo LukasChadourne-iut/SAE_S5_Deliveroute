@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Largeur disponible ≥ 1000dp : tablette en paysage (ex. Galaxy Tab A, 1280dp) -->
+<resources>
+    <dimen name="marge_page">240dp</dimen>
+    <dimen name="marge_connexion">340dp</dimen>
+</resources>

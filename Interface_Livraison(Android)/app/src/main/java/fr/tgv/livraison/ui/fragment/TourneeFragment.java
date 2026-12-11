@@ -35,10 +35,28 @@ import fr.tgv.livraison.ui.adapter.ChargementAdapter;
  */
 public class TourneeFragment extends Fragment {
 
+    private static final String ETAT_ONGLET = "onglet";
+
     private MapView carte;
+    /** Onglet affiché (0 = Itinéraire, 1 = Chargement), conservé lors d'une rotation. */
+    private int onglet;
 
     public TourneeFragment() {
         super(R.layout.fragment_tournee);
+    }
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (savedInstanceState != null) {
+            onglet = savedInstanceState.getInt(ETAT_ONGLET);
+        }
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(ETAT_ONGLET, onglet);
     }
 
     @Override
@@ -84,13 +102,15 @@ public class TourneeFragment extends Fragment {
                 c -> ((MainActivity) requireActivity()).ouvrir(DetailColisFragment.nouveau(c.id)));
         ChargementAdapter chargement = new ChargementAdapter(boucle);
         rv.setAdapter(itineraire);
-        ((TabLayout) view.findViewById(R.id.tabOnglets)).addOnTabSelectedListener(
+        TabLayout onglets = view.findViewById(R.id.tabOnglets);
+        onglets.addOnTabSelectedListener(
                 new TabLayout.OnTabSelectedListener() {
                     @Override
                     public void onTabSelected(TabLayout.Tab tab) {
-                        boolean onglet = tab.getPosition() == 1;
-                        rv.setAdapter(onglet ? chargement : itineraire);
-                        bandeauChargement.setVisibility(onglet ? View.VISIBLE : View.GONE);
+                        onglet = tab.getPosition();
+                        boolean ongletChargement = onglet == 1;
+                        rv.setAdapter(ongletChargement ? chargement : itineraire);
+                        bandeauChargement.setVisibility(ongletChargement ? View.VISIBLE : View.GONE);
                     }
 
                     @Override
@@ -101,6 +121,10 @@ public class TourneeFragment extends Fragment {
                     public void onTabReselected(TabLayout.Tab tab) {
                     }
                 });
+        TabLayout.Tab ongletInitial = onglets.getTabAt(onglet);
+        if (onglet != 0 && ongletInitial != null) {
+            ongletInitial.select();
+        }
 
         // Boutons
         MaterialButton btnSaisir = view.findViewById(R.id.btnSaisirBoucle);

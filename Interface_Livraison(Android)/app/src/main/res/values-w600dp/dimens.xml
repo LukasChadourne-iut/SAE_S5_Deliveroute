@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Largeur disponible ≥ 600dp : tablette en portrait (ex. Galaxy Tab A, 800dp) ou téléphone en paysage -->
+<resources>
+    <dimen name="marge_page">72dp</dimen>
+    <dimen name="marge_connexion">120dp</dimen>
+</resources>

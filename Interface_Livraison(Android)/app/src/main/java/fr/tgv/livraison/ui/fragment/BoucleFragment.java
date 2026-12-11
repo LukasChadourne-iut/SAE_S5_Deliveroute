@@ -40,6 +40,13 @@ import fr.tgv.livraison.ui.adapter.BoucleManuelleAdapter;
 public class BoucleFragment extends Fragment {
 
     private static final long DUREE_CALCUL_SIMULE_MS = 1200;
+    // Clés de sauvegarde de l'état (changement d'orientation portrait / paysage)
+    private static final String ETAT_BOUCLE = "boucleManuelle";
+    private static final String ETAT_ALGO = "algo";
+    private static final String ETAT_RESULTAT = "resultat";
+    private static final String ETAT_TEMPS = "tempsCalcul";
+    private static final String ETAT_MODE_MANUEL = "modeManuel";
+    private static final String ETAT_CALCUL_EN_COURS = "calculEnCours";
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private List<Colis> boucleManuelle;
@@ -47,6 +54,7 @@ public class BoucleFragment extends Fragment {
     private List<Colis> resultat;
     private double tempsCalcul;
     private boolean modeManuel;
+    private boolean calculEnCours;
 
     private MaterialCardView carteExact;
     private MaterialCardView carteBibliotheque;
@@ -57,6 +65,53 @@ public class BoucleFragment extends Fragment {
 
     public BoucleFragment() {
         super(R.layout.fragment_boucle);
+    }
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // Rotation de l'écran : le fragment est recréé, on restaure les choix du chauffeur
+        if (savedInstanceState != null && savedInstanceState.containsKey(ETAT_BOUCLE)) {
+            boucleManuelle = colisDepuisIds(savedInstanceState.getStringArrayList(ETAT_BOUCLE));
+            resultat = savedInstanceState.containsKey(ETAT_RESULTAT)
+                    ? colisDepuisIds(savedInstanceState.getStringArrayList(ETAT_RESULTAT)) : null;
+            algoChoisi = Algo.valueOf(savedInstanceState.getString(ETAT_ALGO));
+            tempsCalcul = savedInstanceState.getDouble(ETAT_TEMPS);
+            modeManuel = savedInstanceState.getBoolean(ETAT_MODE_MANUEL);
+            calculEnCours = savedInstanceState.getBoolean(ETAT_CALCUL_EN_COURS);
+        }
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (boucleManuelle == null) {
+            return;
+        }
+        outState.putStringArrayList(ETAT_BOUCLE, idsDesColis(boucleManuelle));
+        if (resultat != null) {
+            outState.putStringArrayList(ETAT_RESULTAT, idsDesColis(resultat));
+        }
+        outState.putString(ETAT_ALGO, algoChoisi.name());
+        outState.putDouble(ETAT_TEMPS, tempsCalcul);
+        outState.putBoolean(ETAT_MODE_MANUEL, modeManuel);
+        outState.putBoolean(ETAT_CALCUL_EN_COURS, calculEnCours);
+    }
+
+    private static ArrayList<String> idsDesColis(List<Colis> colis) {
+        ArrayList<String> ids = new ArrayList<>();
+        for (Colis c : colis) {
+            ids.add(c.id);
+        }
+        return ids;
+    }
+
+    private static List<Colis> colisDepuisIds(List<String> ids) {
+        List<Colis> colis = new ArrayList<>();
+        for (String id : ids) {
+            colis.add(DonneesExemple.get().colisParId(id));
+        }
+        return colis;
     }
 
     @Override
@@ -114,7 +169,9 @@ public class BoucleFragment extends Fragment {
         btnCalculer = view.findViewById(R.id.btnCalculer);
         btnCalculer.setOnClickListener(v -> calculer(view));
         cocher(algoChoisi);
-        if (resultat != null) {
+        if (calculEnCours) {
+            calculer(view); // calcul interrompu par une rotation : on le relance
+        } else if (resultat != null) {
             afficherResultat(view);
         }
 
@@ -169,6 +226,7 @@ public class BoucleFragment extends Fragment {
     /** Simule l'appel à l'API : indicateur de calcul, puis résultat. */
     private void calculer(View view) {
         DonneesExemple d = DonneesExemple.get();
+        calculEnCours = true;
         btnCalculer.setEnabled(false);
         carteResultat.setVisibility(View.GONE);
         groupeCalcul.setVisibility(View.VISIBLE);
@@ -176,6 +234,7 @@ public class BoucleFragment extends Fragment {
             if (getView() == null) {
                 return;
             }
+            calculEnCours = false;
             resultat = d.boucleOptimisee(algoChoisi);
             tempsCalcul = algoChoisi == Algo.EXACTE ? 0.4 : algoChoisi == Algo.EXACTE_BIBLIOTHEQUE ? 0.2 : 0.05;
             groupeCalcul.setVisibility(View.GONE);

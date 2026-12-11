@@ -22,7 +22,7 @@
             android:layout_gravity="center"
             android:gravity="center_vertical"
             android:orientation="vertical"
-            android:paddingHorizontal="24dp"
+            android:paddingHorizontal="@dimen/marge_connexion"
             android:paddingVertical="32dp">
 
             <!-- Logo + nom de l’entreprise -->

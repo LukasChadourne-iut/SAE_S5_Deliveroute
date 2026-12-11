@@ -39,6 +39,10 @@ public class SignatureBonFragment extends Fragment {
 
     private static final String ARG_COLIS = "colis";
 
+    /** Popup de résultat d'envoi affiché (refermé puis réaffiché lors d'une rotation). */
+    @Nullable
+    private AlertDialog dialogueResultat;
+
     public SignatureBonFragment() {
         super(R.layout.fragment_signature_bon);
     }
@@ -91,6 +95,20 @@ public class SignatureBonFragment extends Fragment {
             afficherResultatEnvoi(c, d.livrer(c, heure));
             ((MainActivity) requireActivity()).majBandeauHorsLigne();
         });
+
+        // Après une rotation, le bon est déjà validé : on réaffiche le résultat de l'envoi
+        if (savedInstanceState != null && c.resultat == Colis.Resultat.LIVRE) {
+            afficherResultatEnvoi(c, c.envoi);
+        }
+    }
+
+    @Override
+    public void onDestroyView() {
+        if (dialogueResultat != null) {
+            dialogueResultat.dismiss();
+            dialogueResultat = null;
+        }
+        super.onDestroyView();
     }
 
     /** Message de confirmation ou d'échec de l'envoi du bon (dialog_resultat_envoi). */
@@ -100,6 +118,7 @@ public class SignatureBonFragment extends Fragment {
                 .setView(contenu)
                 .setCancelable(false)
                 .create();
+        dialogueResultat = dialogue;
         ((TextView) contenu.findViewById(R.id.tvNumeroBonResultat)).setText(c.numeroBon);
         View btnReessayer = contenu.findViewById(R.id.btnReessayerEnvoi);
         if (envoi == Colis.Envoi.EN_ATTENTE) {
@@ -120,6 +139,7 @@ public class SignatureBonFragment extends Fragment {
         }
         contenu.findViewById(R.id.btnOkResultatEnvoi).setOnClickListener(v -> {
             dialogue.dismiss();
+            dialogueResultat = null;
             ((MainActivity) requireActivity()).majBandeauHorsLigne();
             requireActivity().getSupportFragmentManager().popBackStack();
         });

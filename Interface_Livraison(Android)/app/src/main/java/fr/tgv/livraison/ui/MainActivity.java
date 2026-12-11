@@ -49,12 +49,7 @@ public class MainActivity extends AppCompatActivity {
         View btnRetour = findViewById(R.id.btnRetour);
         btnRetour.setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
         FragmentManager fm = getSupportFragmentManager();
-        fm.addOnBackStackChangedListener(() -> {
-            boolean detail = fm.getBackStackEntryCount() > 0;
-            btnRetour.setVisibility(detail ? View.VISIBLE : View.GONE);
-            findViewById(R.id.imgLogo).setVisibility(detail ? View.GONE : View.VISIBLE);
-            majBandeauHorsLigne();
-        });
+        fm.addOnBackStackChangedListener(this::majEntete);
 
         bottomNav = findViewById(R.id.bottomNav);
         bottomNav.setOnItemSelectedListener(item -> {
@@ -66,6 +61,15 @@ public class MainActivity extends AppCompatActivity {
         if (savedInstanceState == null) {
             bottomNav.setSelectedItemId(R.id.nav_tournee);
         }
+        // Après une rotation, la pile d'écrans est restaurée : l'en-tête doit la refléter
+        majEntete();
+    }
+
+    /** Flèche retour (écran de détail ouvert) ou logo, et bandeau hors connexion. */
+    private void majEntete() {
+        boolean detail = getSupportFragmentManager().getBackStackEntryCount() > 0;
+        findViewById(R.id.btnRetour).setVisibility(detail ? View.VISIBLE : View.GONE);
+        findViewById(R.id.imgLogo).setVisibility(detail ? View.GONE : View.VISIBLE);
         majBandeauHorsLigne();
     }
 

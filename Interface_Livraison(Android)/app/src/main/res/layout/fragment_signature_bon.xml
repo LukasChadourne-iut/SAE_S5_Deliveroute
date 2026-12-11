@@ -157,7 +157,7 @@
 
                 <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="200dp"
+                    android:layout_height="@dimen/hauteur_zone_signature"
                     android:layout_marginTop="4dp"
                     android:background="@drawable/bg_zone_signature"
                     android:padding="2dp">

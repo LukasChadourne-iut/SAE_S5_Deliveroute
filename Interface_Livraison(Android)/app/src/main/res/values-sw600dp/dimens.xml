@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tablette : carte et zone de signature plus grandes (utilisées en portrait, le paysage a ses
+     propres layouts dans layout-sw600dp-land) -->
+<resources>
+    <dimen name="hauteur_carte_apercu">380dp</dimen>
+    <dimen name="hauteur_zone_signature">320dp</dimen>
+</resources>

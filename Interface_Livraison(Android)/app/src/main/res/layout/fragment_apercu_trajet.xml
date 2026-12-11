@@ -120,7 +120,7 @@
             <com.google.android.material.card.MaterialCardView
                 style="@style/Carte"
                 android:layout_width="match_parent"
-                android:layout_height="240dp"
+                android:layout_height="@dimen/hauteur_carte_apercu"
                 android:layout_marginTop="12dp">
 
                 <org.osmdroid.views.MapView

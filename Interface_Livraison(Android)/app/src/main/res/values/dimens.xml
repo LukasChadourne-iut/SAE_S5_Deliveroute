@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dimensions adaptées à la taille de l'écran (téléphone par défaut).
+     values-w600dp / values-w1000dp : largeur disponible (change avec l'orientation),
+     values-sw600dp : tablette, quelle que soit l'orientation. -->
+<resources>
+    <!-- Marges latérales des écrans formulaire / liste : sur grand écran, elles limitent la
+         largeur du contenu au lieu de l'étirer sur toute la largeur. -->
+    <dimen name="marge_page">16dp</dimen>
+    <dimen name="marge_connexion">24dp</dimen>
+
+    <!-- Hauteur de la carte de l'aperçu du trajet et de la zone de signature (portrait) -->
+    <dimen name="hauteur_carte_apercu">240dp</dimen>
+    <dimen name="hauteur_zone_signature">200dp</dimen>
+</resources>
